@@ -10,6 +10,7 @@ body {
   background-color: #d9d9d9;
   height: 100vh;
   overflow: auto;
+  margin: 0;
 }
 
 /* HEADER */
@@ -90,7 +91,6 @@ header {
   background-color: #4b4b4b;
   color: white;
   padding: 1rem;
-  /* Reduced for compactness */
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -172,7 +172,6 @@ header {
   padding: 0.6rem 1rem;
   cursor: pointer;
   height: 100%;
-  /* Match input height */
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -194,6 +193,7 @@ header {
   color: #000;
   border-radius: 6px;
   overflow: hidden;
+  margin-bottom: 1rem;
 }
 
 .results-table {
@@ -222,6 +222,50 @@ header {
   background-color: #c4c4c4;
 }
 
+/* STATION INFO */
+.station-info {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.station-info label {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: #fff;
+}
+
+.station-info input {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  background: #eaeaea;
+  color: #000;
+  width: 100%;
+  cursor: default;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  display: none;
+  /* Hidden by default on desktop */
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #4b4b4b;
+  padding: 0.5rem;
+  justify-content: space-around;
+  z-index: 1000;
+}
+
+.bottom-nav .nav-link {
+  color: #fff;
+  text-align: center;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
 /* MAP PANEL */
 .map-panel {
   flex: 1;
@@ -233,4 +277,85 @@ header {
 #map {
   height: 100%;
   width: 100%;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left-panel {
+    width: 100%;
+    padding: 0.5rem;
+  }
+
+  .map-panel {
+    width: 100%;
+    height: 40vh;
+    /* Fixed height for map on mobile */
+    border-left: none;
+    border-top: 3px solid #bfbfbf;
+  }
+
+  .top-nav {
+    display: none;
+    /* Hide top nav on mobile */
+  }
+
+  .bottom-nav {
+    display: flex;
+    /* Show bottom nav on mobile */
+  }
+
+  .input-group,
+  .date-time-row,
+  .results-section,
+  .station-info {
+    margin-bottom: 0.5rem;
+  }
+
+  .results-table {
+    font-size: 0.8rem;
+  }
+
+  .results-table th,
+  .results-table td {
+    padding: 0.2rem 0.3rem;
+  }
+
+  .date-time-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .input-small {
+    flex: none;
+    width: 100%;
+  }
+
+  .search-btn {
+    width: 100%;
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    height: 30px;
+  }
+
+  .left-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .results-table {
+    font-size: 0.7rem;
+  }
+
+  .map-panel {
+    height: 30vh;
+  }
 }
