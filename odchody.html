@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trasa - Hlavná stanica</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #map { height: 100%; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+<header>
+  <div class="left-header">
+    <img src="web/images/transit.svg" alt="Transit" class="logo" />
+    <h1>TRASA</h1>
+  </div>
+  <nav class="top-nav">
+    <a href="#" class="nav-link active">
+      <img src="web/images/mdi--transit-connection-variant.svg" alt="" class="nav-icon" />
+      Trasa
+    </a>
+    <a href="#" class="nav-link">
+      <img src="web/images/mdi--bus-stop.svg" alt="" class="nav-icon" />
+      Odchody
+    </a>
+  </nav>
+</header>
+    <main class="main-layout">
+      <section class="left-panel">
+        <div class="form-section">
+          <div class="input-group">
+            <label><img src="web/images/mdi--bus-stop.svg" alt="" class="label-icon"> Počiatočná zastávka</label>
+            <input type="text" value="Hlavná stanica" />
+          </div>
+          <div class="input-group">
+            <label><img src="web/images/mdi--map-marker.svg" alt="" class="label-icon"> Cieľová zastávka</label>
+            <input type="text" value="Autobusová stanica" />
+          </div>
+          <div class="date-time-row">
+            <div class="input-small">
+              <label><img src="web/images/mdi--calendar.svg" alt="" class="label-icon"> Dátum</label>
+              <input type="date" value="2025-10-22" />
+            </div>
+            <div class="input-small">
+              <label><img src="web/images/mdi--clock.svg" alt="" class="label-icon"> Čas</label>
+              <input type="time" value="09:00" />
+            </div>
+            <button class="search-btn">
+              <img src="web/images/mdi--content-save.svg" alt="" class="btn-icon">
+              Vyhľadať
+            </button>
+          </div>
+          <div class="results-section">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Odchod</th>
+                  <th>Príchod</th>
+                  <th>Dĺžka</th>
+                  <th>Linky</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>9:05</td><td>9:15</td><td>10 min</td><td>40</td></tr>
+                <tr><td>9:13</td><td>9:23</td><td>10 min</td><td>40</td></tr>
+                <tr><td>9:20</td><td>9:30</td><td>10 min</td><td>40</td></tr>
+                <tr><td>9:28</td><td>9:38</td><td>10 min</td><td>40</td></tr>
+                <tr><td>9:35</td><td>9:45</td><td>10 min</td><td>40</td></tr>
+                <tr><td>9:43</td><td>9:53</td><td>10 min</td><td>40</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-panel">
+        <div id="map"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var map = L.map('map').setView([48.1486, 17.1077], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+      // Example markers
+      L.marker([48.1560, 17.1107]).addTo(map).bindPopup('Hlavná stanica');
+      L.marker([48.1523, 17.1274]).addTo(map).bindPopup('Autobusová stanica');
+      // Example route
+      var routeCoords = [[48.1560, 17.1107], [48.1540, 17.1150], [48.1523, 17.1274]];
+      L.polyline(routeCoords, {color: 'green', weight: 4}).addTo(map);
+      map.fitBounds([[48.1560, 17.1107], [48.1523, 17.1274]]);
+    });
+  </script>
+</body>
+</html>
